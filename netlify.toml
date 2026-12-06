@@ -1,0 +1,68 @@
+functionsDirectory = "C:\\Users\\Phumeh\\backend\\netlify\\functions"
+functionsDirectoryOrigin = "config-v1"
+redirectsOrigin = "config"
+plugins = []
+headers = []
+
+[build]
+publish = "C:\\Users\\Phumeh\\frontend\\dist"
+publishOrigin = "config"
+command = "npm ci --prefix frontend && npm ci --prefix backend && npm run build --prefix frontend"
+commandOrigin = "config"
+functions = "C:\\Users\\Phumeh\\backend\\netlify\\functions"
+
+  [build.environment]
+  VITE_API_URL = "/"
+
+  [build.processing]
+
+    [build.processing.css]
+
+    [build.processing.html]
+
+    [build.processing.images]
+
+    [build.processing.js]
+
+  [build.services]
+
+[functions]
+
+  [functions."*"]
+  node_bundler = "esbuild"
+
+[[redirects]]
+from = "/api/*"
+to = "/.netlify/functions/api/api/:splat"
+status = 200
+force = false
+
+  [redirects.query]
+
+  [redirects.conditions]
+
+  [redirects.headers]
+
+[[redirects]]
+from = "/health"
+to = "/.netlify/functions/api/health"
+status = 200
+force = false
+
+  [redirects.query]
+
+  [redirects.conditions]
+
+  [redirects.headers]
+
+[[redirects]]
+from = "/*"
+to = "/index.html"
+status = 200
+force = false
+
+  [redirects.query]
+
+  [redirects.conditions]
+
+  [redirects.headers]
